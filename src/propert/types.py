@@ -3,8 +3,8 @@ from __future__ import annotations
 from typing_extensions import Type, TypeVar, TypeAliasType, ParamSpec, Callable, Concatenate, Any, TYPE_CHECKING
 
 T = TypeVar("T", covariant=True)
-R = TypeVar("R")
-S = TypeVar("S")
+R = TypeVar("R", covariant=True)
+S = TypeVar("S", contravariant=True)
 P = TypeVar("P")
 #Getter = TypeVar("Getter")
 #Setter = TypeVar("Setter")
