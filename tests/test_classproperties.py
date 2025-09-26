@@ -48,6 +48,32 @@ def test_cached_classproperty() -> None:
     del Test.class_prop # should not reset, because the currently stored value is >0
     assert Test.class_prop == 100
 
+def test_inherited_classproperty() -> None:
+    class Test(PropertBase):
+        internal = 0
+        @classproperty
+        def class_prop(cls) -> int:
+            return cls.internal
+
+    class SubTest(Test):
+        internal = 100
+
+    assert Test.class_prop == 0
+    assert SubTest.class_prop == 100
+
+def test_inherited_cached_classproperty() -> None:
+    class Test(PropertBase):
+        internal = 0
+        @classproperty(cache=True)
+        def class_prop(cls) -> int:
+            return cls.internal
+
+    class SubTest(Test):
+        internal = 100
+
+    assert Test.class_prop == 0
+    assert SubTest.class_prop == 100
+
 def test_introspected_classproperty() -> None:
     class Test(PropertBase):
         internal = 0

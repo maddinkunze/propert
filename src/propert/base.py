@@ -15,7 +15,9 @@ class _base_property(Generic[T, R, S]):
         self._mcls_setter_enabled: bool|None = None
         self._mcls_deleter_enabled: bool|None = None
 
-        self._cached_value = cache_default
+        self._cached_value_map: dict[Any, R] = {}
+        self._cached_value_default = cache_default
+        self._cached_value_defaults_read = set[Any]()
 
         self._set_getter(getter)
         self._set_setter(setter, can_be_none=True)
@@ -71,15 +73,21 @@ class _base_property(Generic[T, R, S]):
         if not self._getter:
             raise AttributeError("Property cannot be retrieved because no getter was declared")
         
-        if self._cache and (self._cached_value is not _NoValue):
-            return cast(R, self._cached_value)
+        cache_key = self._get_cache_key(instance, owner)
+        if self._cache and (cache_key in self._cached_value_map):
+            return self._cached_value_map[cache_key]
         
-        cached_value = cast(R, self._getter(*self._get_args(instance, owner)))
+        if self._cache and (cache_key not in self._cached_value_defaults_read) and (not isinstance(self._cached_value_default, _NoValueT)):
+            self._cached_value_defaults_read.add(cache_key)
+            self._cached_value_map[cache_key] = self._cached_value_default
+            return self._cached_value_default
+        
+        value = cast(R, self._getter(*self._get_args(instance, owner)))
         
         if self._cache:
-            self._cached_value = cached_value
+            self._cached_value_map[cache_key] = value
         
-        return cached_value
+        return value
 
     def __get__(self, instance: T|None, owner: Type[T]) -> R:
         return self._get(instance, owner)
@@ -102,13 +110,15 @@ class _base_property(Generic[T, R, S]):
     def _set(self, instance: T|None, owner: Type[T], value: S) -> None:
         if not self._setter:
             raise AttributeError("Property cannot be set, because no setter was declared")
-        value = self._setter(*self._get_args(instance, owner), value)
-        if self._cache and (value is not _NoValue):
-            if value is _CacheReset:
-                value = _NoValue # type: ignore[assignment]
-            self._cached_value = value # type: ignore[assignment]
+        new_value = self._setter(*self._get_args(instance, owner), value)
+        if self._cache and (new_value is not _NoValue):
+            cache_key = self._get_cache_key(instance, owner)
+            if new_value is _CacheReset:
+                self._reset_cache(cache_key)
+            else:
+                self._cached_value_map[cache_key] = new_value
 
-    def __set__(self, instance: T, value: S) -> None:
+    def __set__(self, instance: T, value: S) -> None: # type: ignore[misc]
         return self._set(instance, type(instance), value)
 
     def deleter(self, func: _ArgCallable) -> Self:
@@ -131,10 +141,27 @@ class _base_property(Generic[T, R, S]):
             raise AttributeError("Property cannot be deleted because no deleter was declared")
         
         if reset_cache is True:
-            self._cached_value = _NoValue
+            cache_key = self._get_cache_key(instance, owner)
+            self._reset_cache(cache_key)
 
-    def __delete__(self, instance: T) -> None:
+    def __delete__(self, instance: T) -> None: # type: ignore[misc]
         self._del(instance, type(instance))
+
+    def _reset_cache(self, key: Any) -> None:
+        if key is None:
+            self._cached_value_map.clear()
+            return
+
+        if key not in self._cached_value_map:
+            return
+        del self._cached_value_map[key]
+
+    def _get_cache_key(self, instance: T|None, owner: Type[T]|None) -> Any:
+        if owner is None:
+            return None
+        if self._pass_class:
+            return owner
+        return None
 
     def __set_name__(self, owner: Type[T], name: str) -> None:
         self._mcls_setter_enabled = _check_feature_enabled(owner, _propert_setters_name)
@@ -160,5 +187,12 @@ class _base_property(Generic[T, R, S]):
 class _cached_property_mixin(Generic[R]):
     NO_VALUE = _NoValue
     CACHE_RESET = _CacheReset
-    def reset_cache(self) -> None:
-        self._cached_value: R|_NoValueT = _NoValue
+    def reset_cache(self, cls: Type[T]|None) -> None:
+        """
+        Reset this properties cache for the given class
+        If you pass None, the cache for all classes (including subclasses and parent classes) will be reset
+        """
+        if not isinstance(self, _base_property):
+            return
+        cache_key = self._get_cache_key(None, cls)
+        self._reset_cache(cache_key)
