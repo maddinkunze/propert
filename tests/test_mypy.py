@@ -43,3 +43,17 @@ def test_mypy_default_syntax() -> None:
     y: int = Test.static_prop
 
     Test.class_prop = 200 # type: ignore[assignment, method-assign]
+
+def test_mypy_covariance() -> None:
+    class Base:
+        @classproperty
+        def class_prop(cls) -> int|None:
+            return None
+
+    class Derived(Base):
+        @classproperty
+        def class_prop(cls) -> int:
+            return 100
+        
+    assert Base.class_prop is None
+    assert Derived.class_prop == 100
