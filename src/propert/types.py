@@ -6,9 +6,7 @@ T = TypeVar("T", covariant=True)
 R = TypeVar("R", covariant=True)
 S = TypeVar("S", contravariant=True)
 P = TypeVar("P")
-#Getter = TypeVar("Getter")
-#Setter = TypeVar("Setter")
-#Deleter = TypeVar("Deleter")
+
 _ArgCallable = Callable[..., Any]
 Params = ParamSpec("Params")
 _AnyAction = TypeVar("_AnyAction")
