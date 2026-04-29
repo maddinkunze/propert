@@ -137,7 +137,7 @@ def staticproperty(
     cache_default: _NoValueT = _NoValue,
     introspect: Literal[False] = False,
     check_metaclass: bool = True,
-) -> Callable[[_staticmethod_getter_default[R]], _staticproperty[R, S]]: ...
+) -> Callable[[_staticmethod_getter_default[R]], _staticproperty[R, S]]: ... # pyright: ignore[reportInvalidTypeVarUse]
 
 @overload
 def staticproperty(
@@ -149,7 +149,7 @@ def staticproperty(
     cache_default: R|_NoValueT = _NoValue,
     introspect: Literal[False] = False,
     check_metaclass: bool = True,
-) -> Callable[[_staticmethod_getter_cache[R]], cached_staticproperty[R, S]]: ...
+) -> Callable[[_staticmethod_getter_cache[R]], cached_staticproperty[R, S]]: ... # pyright: ignore[reportInvalidTypeVarUse]
 
 @overload
 def staticproperty(

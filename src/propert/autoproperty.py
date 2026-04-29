@@ -324,7 +324,7 @@ def autoproperty(
     cache_default: _NoValueT=_NoValue,
     introspect: Literal[False]=False,
     check_metaclass: bool=True,
-) -> Callable[[_classmethod_getter_default[T, R]|_instancemethod_getter_default[T, R]], _autoproperty[T, R, S]]:
+) -> Callable[[_classmethod_getter_default[T, R]|_instancemethod_getter_default[T, R]], _autoproperty[T, R, S]]: # pyright: ignore[reportInvalidTypeVarUse]
     """Return a decorator to create a autoproperty"""
 
 @overload
@@ -337,7 +337,7 @@ def autoproperty(
     cache_default: R|_NoValueT=_NoValue,
     introspect: Literal[False]=False,
     check_metaclass: bool=True,
-) -> Callable[[_classmethod_getter_cache[T, R]|_instancemethod_getter_cache[T, R]], cached_autoproperty[T, R, S]]:
+) -> Callable[[_classmethod_getter_cache[T, R]|_instancemethod_getter_cache[T, R]], cached_autoproperty[T, R, S]]: # pyright: ignore[reportInvalidTypeVarUse]
     """Return a decorator to create a cached autoproperty"""
 
 @overload
