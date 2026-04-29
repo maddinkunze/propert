@@ -171,7 +171,7 @@ class _propert_shorthand:
         cache_default: _NoValueT=_NoValue,
         introspect: Literal[False]=False,
         check_metaclass: bool=True,
-    ) -> Callable[[_classmethod_getter_default[T, R]|_instancemethod_getter_default[T, R]], _autoproperty[T, R, S]]:
+    ) -> Callable[[_classmethod_getter_default[T, R]|_instancemethod_getter_default[T, R]], _autoproperty[T, R, S]]: # pyright: ignore[reportInvalidTypeVarUse]
         """Return a decorator to create a autoproperty"""
 
     @overload
@@ -185,7 +185,7 @@ class _propert_shorthand:
         cache_default: R|_NoValueT=_NoValue,
         introspect: Literal[False]=False,
         check_metaclass: bool=True,
-    ) -> Callable[[_classmethod_getter_cache[T, R]|_instancemethod_getter_cache[T, R]], cached_autoproperty[T, R, S]]:
+    ) -> Callable[[_classmethod_getter_cache[T, R]|_instancemethod_getter_cache[T, R]], cached_autoproperty[T, R, S]]: # pyright: ignore[reportInvalidTypeVarUse]
         """Return a decorator to create a cached autoproperty"""
 
     @overload
@@ -376,7 +376,7 @@ class _propert_shorthand:
         cache_default: _NoValueT=_NoValue,
         introspect: Literal[False]=False,
         check_metaclass: bool=True,
-    ) -> Callable[[_classmethod_getter_default[T, R]|_instancemethod_getter_default[T, R]], _classproperty[T, R, S]]:
+    ) -> Callable[[_classmethod_getter_default[T, R]|_instancemethod_getter_default[T, R]], _classproperty[T, R, S]]: # pyright: ignore[reportInvalidTypeVarUse]
         """Return a decorator to create a classproperty"""
 
     @overload
@@ -390,7 +390,7 @@ class _propert_shorthand:
         cache_default: R|_NoValueT=_NoValue,
         introspect: Literal[False]=False,
         check_metaclass: bool=True,
-    ) -> Callable[[_classmethod_getter_cache[T, R]|_instancemethod_getter_cache[T, R]], cached_classproperty[T, R, S]]:
+    ) -> Callable[[_classmethod_getter_cache[T, R]|_instancemethod_getter_cache[T, R]], cached_classproperty[T, R, S]]: # pyright: ignore[reportInvalidTypeVarUse]
         """Return a decorator to create a cached classproperty"""
 
     @overload
@@ -518,7 +518,7 @@ class _propert_shorthand:
         cache_default: _NoValueT = _NoValue,
         introspect: Literal[False] = False,
         check_metaclass: bool = True,
-    ) -> Callable[[_staticmethod_getter_default[R]], _staticproperty[R, S]]: ...
+    ) -> Callable[[_staticmethod_getter_default[R]], _staticproperty[R, S]]: ... # pyright: ignore[reportInvalidTypeVarUse]
 
     @overload
     @classmethod
@@ -531,7 +531,7 @@ class _propert_shorthand:
         cache_default: R|_NoValueT = _NoValue,
         introspect: Literal[False] = False,
         check_metaclass: bool = True,
-    ) -> Callable[[_staticmethod_getter_cache[R]], cached_staticproperty[R, S]]: ...
+    ) -> Callable[[_staticmethod_getter_cache[R]], cached_staticproperty[R, S]]: ... # pyright: ignore[reportInvalidTypeVarUse]
 
     @overload
     @classmethod
