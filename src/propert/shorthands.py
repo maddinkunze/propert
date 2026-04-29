@@ -689,6 +689,30 @@ class _propert_shorthand:
 
     @overload
     def __call__(self,
+        getter: _staticmethod_getter_default[R],
+        setter: _staticmethod_setter_default[S]|None = None,
+        deleter: _staticmethod_deleter_default|None = None,
+        *,
+        cache: Literal[False] = False,
+        cache_default: R|_NoValueT = _NoValue,
+        introspect: Literal[False] = False,
+        check_metaclass: bool = True,
+    ) -> _staticproperty[R, S]: ...
+
+    @overload
+    def __call__(self,
+        getter: _staticmethod_getter_cache[R],
+        setter: _staticmethod_setter_cache[R, S]|None = None,
+        deleter: _staticmethod_deleter_cache|None = None,
+        *,
+        cache: Literal[True],
+        cache_default: R|_NoValueT = _NoValue,
+        introspect: Literal[False] = False,
+        check_metaclass: bool = True,
+    ) -> cached_staticproperty[R, S]: ...
+
+    @overload
+    def __call__(self,
         getter: _staticmethod_getter_introspect[R, introspected_staticproperty[R, S]],
         setter: _staticmethod_setter_introspect[S, introspected_staticproperty[R, S]]|None = None,
         deleter: _staticmethod_deleter_introspect[introspected_staticproperty[R, S]]|None = None,
