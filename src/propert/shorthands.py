@@ -1,4 +1,4 @@
-from typing_extensions import Type, Literal, Callable, Any, overload
+from typing_extensions import Type, TypeVar, Literal, Callable, Any, overload
 from inspect import signature, isclass
 
 from .autoproperty import _autoproperty, cached_autoproperty, introspected_autoproperty, introspected_cached_autoproperty
@@ -22,6 +22,8 @@ from .types import (
     _staticmethod_getter_cache, _staticmethod_setter_cache, _staticmethod_deleter_cache,
     _staticmethod_getter_cache_introspect, _staticmethod_setter_cache_introspect, _staticmethod_deleter_cache_introspect,
 )
+
+CT = TypeVar('CT', bound=Type[Any])
 
 def _is_classmethod(func: Any) -> bool:
     if isinstance(func, classmethod):
@@ -775,15 +777,8 @@ class _propert_shorthand:
 
     @overload
     def __call__(self,
-        getter: Type[T],
-        setter: None = None,
-        deleter: None = None,
-        *,
-        cache: Literal[False] = False,
-        cache_default: _NoValueT = _NoValue,
-        introspect: Literal[False] = False,
-        check_metaclass: bool = True,
-    ) -> Type[T]: ...
+        getter: CT,
+    ) -> CT: ...
 
     def __call__(self,
         getter: Any = None,
