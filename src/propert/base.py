@@ -44,7 +44,7 @@ class _base_property(Generic[T, R, S]):
             return func.__func__ # type: ignore
         return func
 
-    def _get_args(self, instance: T|None, owner: Type[T]) -> list[Any]:
+    def _get_args(self, instance: T|None, owner: Type[Any]) -> list[Any]:
         args = list[Any]()
         if self._pass_instance and instance:
             args.append(instance)
@@ -69,7 +69,7 @@ class _base_property(Generic[T, R, S]):
         getter = self._handle_special_method(getter)
         self._getter = getter
 
-    def _get(self, instance: T|None, owner: Type[T]) -> R:
+    def _get(self, instance: T|None, owner: Type[Any]) -> R:
         if not self._getter:
             raise AttributeError("Property cannot be retrieved because no getter was declared")
         
@@ -89,7 +89,7 @@ class _base_property(Generic[T, R, S]):
         
         return value
 
-    def __get__(self, instance: T|None, owner: Type[T]) -> R:
+    def __get__(self, instance: T|None, owner: Type[Any]) -> R:
         return self._get(instance, owner)
 
     def __call__(self, func: _ArgCallable) -> Self:
@@ -107,7 +107,7 @@ class _base_property(Generic[T, R, S]):
         setter = self._handle_special_method(setter)
         self._setter = setter
 
-    def _set(self, instance: T|None, owner: Type[T], value: S) -> None:
+    def _set(self, instance: T|None, owner: Type[Any], value: S) -> None:
         if not self._setter:
             raise AttributeError("Property cannot be set, because no setter was declared")
         new_value = self._setter(*self._get_args(instance, owner), value)
@@ -133,7 +133,7 @@ class _base_property(Generic[T, R, S]):
         deleter = self._handle_special_method(deleter)
         self._deleter = deleter
 
-    def _del(self, instance: T|None, owner: Type[T]) -> None:
+    def _del(self, instance: T|None, owner: Type[Any]) -> None:
         reset_cache = True
         if self._deleter:
             reset_cache = self._deleter(*self._get_args(instance, owner))
@@ -163,7 +163,7 @@ class _base_property(Generic[T, R, S]):
             return owner
         return None
 
-    def __set_name__(self, owner: Type[T], name: str) -> None:
+    def __set_name__(self, owner: Type[Any], name: str) -> None:
         self._mcls_setter_enabled = _check_feature_enabled(owner, _propert_setters_name)
         self._mcls_deleter_enabled = _check_feature_enabled(owner, _propert_deleters_name)
 
