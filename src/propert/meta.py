@@ -1,4 +1,4 @@
-from typing_extensions import Type, Any, TYPE_CHECKING
+from typing_extensions import Type, Any, cast, TYPE_CHECKING
 
 from .common import _propert_setters_name, _propert_deleters_name
 from .base import _base_property
@@ -84,7 +84,7 @@ def _patch_propert_meta_into_class(cls: Type[T], *, enable_setters: bool = False
     new_cls = new_meta(cls.__name__, (cls,), {})
 
     _propert_cls_cache[_key] = new_cls
-    return new_cls
+    return cast(Type[T], new_cls)
 
 def enable_propert_setters(cls: Type[T], /) -> Type[T]:
     """Return a new class with the propert setters (@your_propert.setter) enabled."""
