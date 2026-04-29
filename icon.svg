@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" xmlns:bx="https://boxy-svg.com">
+  <rect width="500" height="500" style="" rx="100" ry="100"></rect>
+  <path style="fill: none; stroke-linecap: round; stroke: rgb(255, 255, 255); stroke-width: 40px;" d="M 211.572 145.5 L 202.608 446.298"></path>
+  <ellipse style="fill: none; stroke: rgb(255, 255, 255); stroke-width: 40px;" cx="269.935" cy="225.232" rx="58.138" ry="80.404"></ellipse>
+  <path style="fill: none; stroke-linecap: round; stroke-linejoin: round; stroke: rgb(255, 255, 255); stroke-width: 40px;" d="M 208.97 261.811 C 211.914 285.727 200.487 292.205 174.687 281.25 C 137.34 265.39 121.199 228.163 126.268 169.568 C 130.361 122.26 164.289 89.037 228.054 69.903 C 269.299 57.525 310.649 69.543 352.106 105.951 C 405.231 152.609 411.241 223.058 370.131 317.299 C 352.836 356.948 313.701 373.924 253.243 372.209"></path>
+  <path style="fill: none; stroke-linecap: round; stroke: rgb(255, 255, 255); stroke-width: 40px;" d="M 157.195 355.737 C 129.863 348.433 107.48 327.698 90.044 293.534"></path>
+</svg>
