@@ -158,15 +158,15 @@ This will automatically determine if the property is a class or static property 
 ### 💎 Static-, Class- and Autoproperties
 
 
-|                        |   `@staticproperty`   |   `@classproperty`   |   `@autoproperty`   |
-|------------------------|-----------------------|----------------------|---------------------|
-| Syntax                 | `def prop(): ...`     | `def prop(cls): ...` | `def prop(cls_or_self): ...` |
-| `x = Test.prop`        |                       | `cls = Test`         | `cls_or_self = Test` |
-| `x = Test().prop`      |                       | `cls = Test`         | `cls_or_self = Test()` |
-|                        |                       |                      |                     |
-| Supports Cache         | ✅                     | ✅                    | ✅ (instance and class share cache) |
-| Supports Introspection | ✅                     | ✅                    | ✅                   |
-| Supported by `@propert` shorthand | ✅          | ✅                    | ❌                   |
+|                        |   `@staticproperty`   |   `@classproperty`   |   `@instanceproperty`   |   `@autoproperty`   |
+|------------------------|-----------------------|----------------------|-------------------------|---------------------|
+| Syntax                 | `def prop(): ...`     | `def prop(cls): ...` | `def prop(self): ...`   | `def prop(cls_or_self): ...` |
+| `x = Test.prop`        |                       | `cls = Test`         | ❌                       | `cls_or_self = Test` |
+| `x = Test().prop`      |                       | `cls = Test`         | `self = Test()`         | `cls_or_self = Test()` |
+|                        |                       |                      |                         |                     |
+| Supports Cache         | ✅                     | ✅                    | ✅                       | ✅ (instance and class share cache) |
+| Supports Introspection | ✅                     | ✅                    | ✅                       | ✅                   |
+| Supported by `@propert` shorthand | ✅          | ✅                    | ✅                       | ✅                   |
 
 
 ### 🎨 Your code, your style
