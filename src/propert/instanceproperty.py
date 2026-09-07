@@ -1,4 +1,4 @@
-from typing_extensions import Generic, Self, TYPE_CHECKING
+from typing_extensions import Generic, Self, Never, TYPE_CHECKING
 
 from .base import _base_property, _cached_property_mixin
 from .types import (
@@ -10,7 +10,7 @@ from .types import (
     _instancemethod_getter_cache_introspect, _instancemethod_setter_cache_introspect, _instancemethod_deleter_cache_introspect,
 )
 
-class default_instanceproperty(Generic[T, R, S], _base_property[T, R, S], pass_instance=True):
+class default_instanceproperty(Generic[T, R, S], _base_property[T, R, S, Never], pass_instance=True):
     if TYPE_CHECKING:
         def __init__(self,
             getter: _instancemethod_getter_default[T, R],

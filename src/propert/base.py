@@ -1,12 +1,14 @@
-from typing_extensions import Self, Type, Generic, Any, Dict, cast
+from typing_extensions import Self, Type, Generic, Any, Dict, TypeVar, Never, cast
 
 from .common import _propert_setters_name, _propert_deleters_name, _check_feature_enabled
 from .types import T, R, S, _NoValue, _CacheReset, _AnyAction, _ArgCallable
 
-class _base_property(Generic[T, R, S]):
+G = TypeVar("G", None, Never, default=None)
+
+class _base_property(Generic[T, R, S, G]):
     _cache: bool = False # cache feature
-    _pass_instance: bool = False # autoproperty
-    _pass_class: bool = False # classproperty (or autoproperty)
+    _pass_instance: bool = False # instanceproperty and autoproperty
+    _pass_class: bool = False # classproperty and autoproperty
     _pass_self: bool = False # introspect feature
     _special_unwrap: type|None = None # automatic handling of special methods
 
@@ -89,7 +91,7 @@ class _base_property(Generic[T, R, S]):
         
         return value
 
-    def __get__(self, instance: T|None, owner: Type[Any]) -> R:
+    def __get__(self, instance: T|G, owner: Type[Any]) -> R:
         return self._get(instance, owner)
 
     def __call__(self, func: _ArgCallable) -> Self:
