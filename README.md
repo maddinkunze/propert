@@ -1,4 +1,6 @@
-# 🍵 `@propert` - Static and class-level properties in python
+<p align="center"><img src="docs/img/icon.svg" width="20%"></p>
+
+# `@propert` - Static and class-level properties in python
 
 ## ⚙️ Features
 
