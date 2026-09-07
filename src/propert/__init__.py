@@ -4,3 +4,8 @@ from .instanceproperty import default_instanceproperty, cached_instanceproperty,
 from .classproperty import default_classproperty, cached_classproperty, introspected_classproperty, introspected_cached_classproperty
 from .staticproperty import default_staticproperty, cached_staticproperty, introspected_staticproperty, introspected_cached_staticproperty
 from .shorthands import propert
+
+autoproperty = propert.auto
+instanceproperty = propert.inst
+classproperty = propert.cls
+staticproperty = propert.static
