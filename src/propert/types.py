@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing_extensions import Type, TypeVar, TypeAliasType, ParamSpec, Callable, Concatenate, Any, TYPE_CHECKING
+from typing_extensions import Protocol, Type, TypeVar, TypeAliasType, ParamSpec, Callable, Concatenate, Any, TYPE_CHECKING
 
 T = TypeVar("T", covariant=True)
 R = TypeVar("R", covariant=True)
@@ -16,18 +16,33 @@ class _NoValueT:
 _NoValue = _NoValueT()
 _CacheReset = _NoValueT()
 
+class _instancemethod_byargname_base(Protocol[S, Params, R]):
+    def __call__(_, self: S, /, *args: Params.args, **kwargs: Params.kwargs) -> R: ... # pyright: ignore[reportSelfClsParameterName]
 
-_instancemethod_c_base = TypeAliasType("_instancemethod_c_base", Callable[Concatenate[T, Params], R], type_params=(T, Params, R))
-_classmethod_c_base = TypeAliasType("_classmethod_c_base", Callable[Concatenate[Type[T], Params], R], type_params=(T, Params, R))
-_staticmethod_c_base = TypeAliasType("_staticmethod_c_base", Callable[Concatenate[Params], R], type_params=(Params, R))
+class _classmethod_byargname1_base(Protocol[S, Params, R]):
+    def __call__(self, cls: S, /, *args: Params.args, **kwargs: Params.kwargs) -> R: ...
+
+class _classmethod_byargname2_base(Protocol[S, Params, R]):
+    def __call__(self, cls: Type[S], /, *args: Params.args, **kwargs: Params.kwargs) -> R: ...
+
+class _staticmethod_byargname_base(Protocol[Params, R]):
+    def __call__(self, /, *args: Params.args, **kwargs: Params.kwargs) -> R: ...
+
+#_instancemethod_byargnum_base = TypeAliasType("_instancemethod_byargnum_base", Callable[Concatenate[T, Params], R], type_params=(T, Params, R)) # instance method expressed as a plain callable
+#_classmethod_byargnum_base = TypeAliasType("_classmethod_byargnum_base", Callable[Concatenate[Type[T], Params], R], type_params=(T, Params, R)) # class method expressed as a plain callable
+#_staticmethod_byargnum_base = TypeAliasType("_staticmethod_byargnum_base", Callable[Params, R], type_params=(Params, R)) # static method expressed as a plain callable
 
 if TYPE_CHECKING:
-    _classmethod_s_base = TypeAliasType("_classmethod_s_base", classmethod[T|Any, Params, R], type_params=(T, Params, R))
-    _staticmethod_s_base = TypeAliasType("_staticmethod_s_base", staticmethod[Params, R], type_params=(Params, R))
+    _classmethod_bybuiltin_base = TypeAliasType("_classmethod_bybuiltin_base", classmethod[T|Any, Params, R], type_params=(T, Params, R)) # class method expressed as an instance of classmethod
+    _staticmethod_bybuiltin_base = TypeAliasType("_staticmethod_bybuiltin_base", staticmethod[Params, R], type_params=(Params, R)) # static method expressed as an instance of staticmethod
 else:
-    _classmethod_s_base = TypeAliasType("_classmethod_s_base", classmethod, type_params=(T, Params, R))
-    _staticmethod_s_base = TypeAliasType("_staticmethod_s_base", staticmethod, type_params=(Params, R))
+    _classmethod_bybuiltin_base = TypeAliasType("_classmethod_bybuiltin_base", classmethod, type_params=(T, Params, R))
+    _staticmethod_bybuiltin_base = TypeAliasType("_staticmethod_bybuiltin_base", staticmethod, type_params=(Params, R))
 
+    
+_instancemethod_base = TypeAliasType("_instancemethod_base", _instancemethod_byargname_base[T, Params, R], type_params=(T, Params, R)) # any expression that could be interpreted as an instance method (plain callable with `self` argument)
+_classmethod_base = TypeAliasType("_classmethod_base", _classmethod_byargname1_base[T, Params, R] | _classmethod_byargname2_base[T, Params, R] | _classmethod_bybuiltin_base[T, Params, R], type_params=(T, Params, R)) # any expression that could be interpreted as a class method (plain callable with `cls` argument or classmethod)
+_staticmethod_base = TypeAliasType("_staticmethod_base", _staticmethod_byargname_base[Params, R] | _staticmethod_bybuiltin_base[Params, R], type_params=(Params, R)) # any expression that could be interpreted as a static method (plain callable with no `self`/`cls` argument or staticmethod)
 _instancemethod_base = TypeAliasType("_instancemethod_base", _instancemethod_c_base[T, Params, R], type_params=(T, Params, R))
 _classmethod_base = TypeAliasType("_classmethod_base", _classmethod_c_base[T, Params, R] | _classmethod_s_base[T, Params, R], type_params=(T, Params, R))
 _staticmethod_base = TypeAliasType("_staticmethod_base", _staticmethod_c_base[Params, R] | _staticmethod_s_base[Params, R], type_params=(Params, R))
