@@ -1,4 +1,4 @@
-from typing_extensions import Self, Type, Generic, Any, cast
+from typing_extensions import Self, Type, Generic, Any, Dict, cast
 
 from .common import _propert_setters_name, _propert_deleters_name, _check_feature_enabled
 from .types import T, R, S, _NoValue, _CacheReset, _AnyAction, _ArgCallable
@@ -15,7 +15,7 @@ class _base_property(Generic[T, R, S]):
         self._mcls_setter_enabled: bool|None = None
         self._mcls_deleter_enabled: bool|None = None
 
-        self._cached_value_map: dict[Any, R] = {}
+        self._cached_value_map: Dict[Any, R] = {}
         self._cached_value_default = cache_default
         self._cached_value_defaults_read = set[Any]()
 
@@ -23,7 +23,7 @@ class _base_property(Generic[T, R, S]):
         self._set_setter(setter, can_be_none=True)
         self._set_deleter(deleter, can_be_none=True)
 
-    def __init_subclass__(cls, *, pass_instance: bool|None=None, pass_class: bool|None=None, pass_self: bool|None=None, cache: bool|None=None, special_unwrap: type|None=None, **kwargs: dict[str, Any]) -> None:
+    def __init_subclass__(cls, *, pass_instance: bool|None=None, pass_class: bool|None=None, pass_self: bool|None=None, cache: bool|None=None, special_unwrap: type|None=None, **kwargs: Dict[str, Any]) -> None:
         if pass_instance is not None:
             cls._pass_instance = pass_instance
         if pass_class is not None:

@@ -1,10 +1,10 @@
-from typing_extensions import Type, Any, cast, TYPE_CHECKING
+from typing_extensions import Type, Any, Tuple, Dict, cast, TYPE_CHECKING
 
 from .common import _propert_setters_name, _propert_deleters_name
 from .base import _base_property
 from .types import T
 
-_propert_meta_cache = dict[tuple[Type[type], bool, bool], Type[type]]()
+_propert_meta_cache: Dict[Tuple[Type[type], bool, bool], Type[type]] = {}
 def _create_propert_meta(base_meta: Type[type]=type, *, enable_setters: bool = False, enable_deleters: bool = False) -> Type[type]:
     _key = (base_meta, enable_setters, enable_deleters)
 
@@ -13,7 +13,7 @@ def _create_propert_meta(base_meta: Type[type]=type, *, enable_setters: bool = F
         return _cached
 
     class _PropertMeta(base_meta): # type: ignore
-        def __init__(self, name: str, bases: tuple[type, ...], namespace: dict[str, Any], /, **kwargs: Any) -> None:
+        def __init__(self, name: str, bases: Tuple[type, ...], namespace: Dict[str, Any], /, **kwargs: Any) -> None:
             super().__init__(name, bases, namespace, **kwargs)
 
             self.__propert_setters_enabled__ = getattr(self, _propert_setters_name, enable_setters)
@@ -62,7 +62,7 @@ def _try_enable_feature(cls: Type[T], name: str, enable: bool, *, force_disable:
     # Return True to indicate success
     return True
 
-_propert_cls_cache = dict[tuple[type, bool, bool], type]()
+_propert_cls_cache: Dict[Tuple[type, bool, bool], type] = {}
 def _patch_propert_meta_into_class(cls: Type[T], *, enable_setters: bool = False, enable_deleters: bool = False, force_disable: bool = False) -> Type[T]:
     """Enable the given features for the given class. Patches and returns a new class if necessary."""
     must_create_meta = (
