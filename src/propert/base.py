@@ -94,7 +94,7 @@ class _base_property(Generic[T, R, S]):
 
     def __call__(self, func: _ArgCallable) -> Self:
         return self.getter(func)
-    
+
     def setter(self, func: _ArgCallable) -> Self:
         self._set_setter(func)
         return self
