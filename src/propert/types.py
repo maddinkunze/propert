@@ -72,7 +72,7 @@ _instancemethod_setter_introspect = TypeAliasType("_instancemethod_setter_intros
 _instancemethod_deleter_introspect = TypeAliasType("_instancemethod_deleter_introspect", _instancemethod_deleter[T, [P], None], type_params=(T, P))
 
 _instancemethod_getter_cache_introspect = TypeAliasType("_instancemethod_getter_cache_introspect", _instancemethod_getter[T, [P], R], type_params=(T, R, P))
-_instancemethod_setter_cache_introspect = TypeAliasType("_instancemethod_setter_cache_introspect", _instancemethod_setter[T, P, [S], R|_NoValueT], type_params=(T, R, S, P))
+_instancemethod_setter_cache_introspect = TypeAliasType("_instancemethod_setter_cache_introspect", _instancemethod_setter[T, P, [S], R], type_params=(T, R, S, P))
 _instancemethod_deleter_cache_introspect = TypeAliasType("_instancemethod_deleter_cache_introspect", _instancemethod_deleter[T, [P], bool], type_params=(T, P))
 
 
@@ -81,7 +81,7 @@ _classmethod_setter_default = TypeAliasType("_classmethod_setter_default", _clas
 _classmethod_deleter_default = TypeAliasType("_classmethod_deleter_default", _classmethod_deleter[T, [], None], type_params=(T,))
 
 _classmethod_getter_cache = TypeAliasType("_classmethod_getter_cache", _classmethod_getter[T, [], R], type_params=(T, R))
-_classmethod_setter_cache = TypeAliasType("_classmethod_setter_cache", _classmethod_setter[T, S, [], R|_NoValueT], type_params=(T, R, S))
+_classmethod_setter_cache = TypeAliasType("_classmethod_setter_cache", _classmethod_setter[T, S, [], R], type_params=(T, R, S))
 _classmethod_deleter_cache = TypeAliasType("_classmethod_deleter_cache", _classmethod_deleter[T, [], bool], type_params=(T,))
 
 _classmethod_getter_introspect = TypeAliasType("_classmethod_getter_introspect", _classmethod_getter[T, [P], R], type_params=(T, R, P))
@@ -89,7 +89,7 @@ _classmethod_setter_introspect = TypeAliasType("_classmethod_setter_introspect",
 _classmethod_deleter_introspect = TypeAliasType("_classmethod_deleter_introspect", _classmethod_deleter[T, [P], None], type_params=(T, P))
 
 _classmethod_getter_cache_introspect = TypeAliasType("_classmethod_getter_cache_introspect", _classmethod_getter[T, [P], R], type_params=(T, R, P))
-_classmethod_setter_cache_introspect = TypeAliasType("_classmethod_setter_cache_introspect", _classmethod_setter[T, P, [S], R|_NoValueT], type_params=(T, R, S, P))
+_classmethod_setter_cache_introspect = TypeAliasType("_classmethod_setter_cache_introspect", _classmethod_setter[T, P, [S], R], type_params=(T, R, S, P))
 _classmethod_deleter_cache_introspect = TypeAliasType("_classmethod_deleter_cache_introspect", _classmethod_deleter[T, [P], bool], type_params=(T, P))
 
 
@@ -98,7 +98,7 @@ _staticmethod_setter_default = TypeAliasType("_staticmethod_setter_default", _st
 _staticmethod_deleter_default = TypeAliasType("_staticmethod_deleter_default", _staticmethod_deleter[[], None], type_params=())
 
 _staticmethod_getter_cache = TypeAliasType("_staticmethod_getter_cache", _staticmethod_getter[[], R], type_params=(R,))
-_staticmethod_setter_cache = TypeAliasType("_staticmethod_setter_cache", _staticmethod_setter[S, [], R|_NoValueT], type_params=(R, S))
+_staticmethod_setter_cache = TypeAliasType("_staticmethod_setter_cache", _staticmethod_setter[S, [], R], type_params=(R, S))
 _staticmethod_deleter_cache = TypeAliasType("_staticmethod_deleter_cache", _staticmethod_deleter[[], bool], type_params=())
 
 _staticmethod_getter_introspect = TypeAliasType("_staticmethod_getter_introspect", _staticmethod_getter[[P], R], type_params=(R, P))
@@ -106,5 +106,5 @@ _staticmethod_setter_introspect = TypeAliasType("_staticmethod_setter_introspect
 _staticmethod_deleter_introspect = TypeAliasType("_staticmethod_deleter_introspect", _staticmethod_deleter[[P], None], type_params=(P,))
 
 _staticmethod_getter_cache_introspect = TypeAliasType("_staticmethod_getter_cache_introspect", _staticmethod_getter[[P], R], type_params=(R, P))
-_staticmethod_setter_cache_introspect = TypeAliasType("_staticmethod_setter_cache_introspect", _staticmethod_setter[P, [S], R|_NoValueT], type_params=(R, S, P))
+_staticmethod_setter_cache_introspect = TypeAliasType("_staticmethod_setter_cache_introspect", _staticmethod_setter[P, [S], R], type_params=(R, S, P))
 _staticmethod_deleter_cache_introspect = TypeAliasType("_staticmethod_deleter_cache_introspect", _staticmethod_deleter[[P], bool], type_params=(P,))
