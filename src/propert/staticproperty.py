@@ -2,7 +2,7 @@ from typing_extensions import Generic, Self, Literal, Callable, Any, TYPE_CHECKI
 
 from .base import _base_property, _cached_property_mixin
 from .types import (
-    R, S, _NoValueT, _NoValue,
+    R, S, _NoValue,
 
     _staticmethod_getter_default, _staticmethod_setter_default, _staticmethod_deleter_default,
     _staticmethod_getter_cache, _staticmethod_setter_cache, _staticmethod_deleter_cache,
@@ -34,7 +34,7 @@ class cached_staticproperty(Generic[R, S], _base_property[Any, R, S], _cached_pr
             setter: _staticmethod_setter_cache[R, S]|None=None,
             deleter: _staticmethod_deleter_cache|None=None,
             *,
-            cache_default: R|_NoValueT=_NoValue,
+            cache_default: R=_NoValue,
             check_metaclass: bool=True,
         ) -> None: ...
 
@@ -68,7 +68,7 @@ class introspected_cached_staticproperty(Generic[R, S], _base_property[Any, R, S
             setter: _staticmethod_setter_cache_introspect[R, S, Self],
             deleter: _staticmethod_deleter_cache_introspect[Self],
             *,
-            cache_default: R|_NoValueT=_NoValue,
+            cache_default: R=_NoValue,
             check_metaclass: bool=True,
         ) -> None: ...
 

@@ -6,7 +6,7 @@ from .classproperty import _classproperty, cached_classproperty, introspected_cl
 from .staticproperty import _staticproperty, cached_staticproperty, introspected_staticproperty, introspected_cached_staticproperty
 from .meta import enable_propert_setters, enable_propert_deleters, enable_propert_modifications
 from .types import (
-    T, R, S, _NoValueT, _NoValue, _CacheReset,
+    T, R, S, _NoValue, _CacheReset,
     _instancemethod_getter_default, _instancemethod_setter_default, _instancemethod_deleter_default,
     _instancemethod_getter_introspect, _instancemethod_setter_introspect, _instancemethod_deleter_introspect,
     _instancemethod_getter_cache, _instancemethod_setter_cache, _instancemethod_deleter_cache,
@@ -68,7 +68,7 @@ class _propert_shorthand:
         deleter: _classmethod_deleter_cache[T]|None = None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R = _NoValue,
         introspect: Literal[False] = False,
         check_metaclass: bool = True,
     ) -> cached_autoproperty[T, R, S]:
@@ -96,7 +96,7 @@ class _propert_shorthand:
         deleter: _classmethod_deleter_cache_introspect[T, introspected_cached_autoproperty[T, R, S]]|None=None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT=_NoValue,
+        cache_default: R=_NoValue,
         introspect: Literal[True],
         check_metaclass: bool=True,
     ) -> introspected_cached_autoproperty[T, R, S]:
@@ -125,7 +125,7 @@ class _propert_shorthand:
         deleter: _instancemethod_deleter_cache[T]|None = None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[False] = False,
         check_metaclass: bool = True,
     ) -> cached_autoproperty[T, R, S]:
@@ -153,7 +153,7 @@ class _propert_shorthand:
         deleter: _instancemethod_deleter_cache_introspect[T, introspected_cached_autoproperty[T, R, S]]|None=None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT=_NoValue,
+        cache_default: R=_NoValue,
         introspect: Literal[True],
         check_metaclass: bool=True,
     ) -> introspected_cached_autoproperty[T, R, S]:
@@ -182,7 +182,7 @@ class _propert_shorthand:
         deleter: None=None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT=_NoValue,
+        cache_default: R=_NoValue,
         introspect: Literal[False]=False,
         check_metaclass: bool=True,
     ) -> Callable[[_classmethod_getter_cache[T, R]|_instancemethod_getter_cache[T, R]], cached_autoproperty[T, R, S]]: # pyright: ignore[reportInvalidTypeVarUse]
@@ -210,7 +210,7 @@ class _propert_shorthand:
         deleter: None=None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT=_NoValue,
+        cache_default: R=_NoValue,
         introspect: Literal[True],
         check_metaclass: bool=True,
     ) -> Callable[[_classmethod_getter_cache_introspect[T, R, introspected_cached_autoproperty[T, R, S]]|_instancemethod_getter_cache_introspect[T, R, introspected_cached_autoproperty[T, R, S]]], introspected_cached_autoproperty[T, R, S]]:
@@ -273,7 +273,7 @@ class _propert_shorthand:
         deleter: _classmethod_deleter_cache[T]|None = None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[False] = False,
         check_metaclass: bool = True,
     ) -> cached_classproperty[T, R, S]:
@@ -301,7 +301,7 @@ class _propert_shorthand:
         deleter: _classmethod_deleter_cache_introspect[T, introspected_cached_classproperty[T, R, S]]|None=None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT=_NoValue,
+        cache_default: R=_NoValue,
         introspect: Literal[True],
         check_metaclass: bool=True,
     ) -> introspected_cached_classproperty[T, R, S]:
@@ -387,7 +387,7 @@ class _propert_shorthand:
         deleter: None=None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT=_NoValue,
+        cache_default: R=_NoValue,
         introspect: Literal[False]=False,
         check_metaclass: bool=True,
     ) -> Callable[[_classmethod_getter_cache[T, R]|_instancemethod_getter_cache[T, R]], cached_classproperty[T, R, S]]: # pyright: ignore[reportInvalidTypeVarUse]
@@ -415,7 +415,7 @@ class _propert_shorthand:
         deleter: None=None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT=_NoValue,
+        cache_default: R=_NoValue,
         introspect: Literal[True],
         check_metaclass: bool=True,
     ) -> Callable[[_classmethod_getter_cache_introspect[T, R, introspected_cached_classproperty[T, R, S]]|_instancemethod_getter_cache_introspect[T, R, introspected_cached_classproperty[T, R, S]]], introspected_cached_classproperty[T, R, S]]:
@@ -476,7 +476,7 @@ class _propert_shorthand:
         deleter: _staticmethod_deleter_cache|None = None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[False] = False,
         check_metaclass: bool = True,
     ) -> cached_staticproperty[R, S]: ...
@@ -502,7 +502,7 @@ class _propert_shorthand:
         deleter: _staticmethod_deleter_cache_introspect[introspected_cached_staticproperty[R, S]]|None = None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[True],
         check_metaclass: bool = True,
     ) -> introspected_cached_staticproperty[R, S]: ...
@@ -528,7 +528,7 @@ class _propert_shorthand:
         deleter: None = None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[False] = False,
         check_metaclass: bool = True,
     ) -> Callable[[_staticmethod_getter_cache[R]], cached_staticproperty[R, S]]: ... # pyright: ignore[reportInvalidTypeVarUse]
@@ -554,7 +554,7 @@ class _propert_shorthand:
         deleter: None = None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[True],
         check_metaclass: bool = True,
     ) -> Callable[[_staticmethod_getter_cache_introspect[R, introspected_cached_staticproperty[R, S]]], introspected_cached_staticproperty[R, S]]: ...
@@ -598,7 +598,6 @@ class _propert_shorthand:
         deleter: _classmethod_deleter_default[T]|None = None,
         *,
         cache: Literal[False] = False,
-        cache_default: R|_NoValueT = _NoValue,
         introspect: Literal[False] = False,
         check_metaclass: bool = True,
     ) -> _classproperty[T, R, S]: ...
@@ -610,7 +609,7 @@ class _propert_shorthand:
         deleter: _classmethod_deleter_cache[T]|None = None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[False] = False,
         check_metaclass: bool = True,
     ) -> cached_classproperty[T, R, S]: ...
@@ -634,7 +633,7 @@ class _propert_shorthand:
         deleter: _classmethod_deleter_cache_introspect[T, introspected_cached_classproperty[T, R, S]]|None = None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[True],
         check_metaclass: bool = True,
     ) -> introspected_cached_classproperty[T, R, S]: ...
@@ -658,7 +657,7 @@ class _propert_shorthand:
         deleter: _instancemethod_deleter_cache[T]|None = None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[False] = False,
         check_metaclass: bool = True,
     ) -> cached_classproperty[T, R, S]: ...
@@ -682,7 +681,7 @@ class _propert_shorthand:
         deleter: _instancemethod_deleter_cache_introspect[T, introspected_cached_classproperty[T, R, S]]|None = None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[True],
         check_metaclass: bool = True,
     ) -> introspected_cached_classproperty[T, R, S]: ...
@@ -706,7 +705,7 @@ class _propert_shorthand:
         deleter: _staticmethod_deleter_cache|None = None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[False] = False,
         check_metaclass: bool = True,
     ) -> cached_staticproperty[R, S]: ...
@@ -730,7 +729,7 @@ class _propert_shorthand:
         deleter: _staticmethod_deleter_cache_introspect[introspected_cached_staticproperty[R, S]]|None = None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[True],
         check_metaclass: bool = True,
     ) -> introspected_cached_staticproperty[R, S]: ...
@@ -758,7 +757,7 @@ class _propert_shorthand:
         deleter: None = None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[False] = False,
         check_metaclass: bool = True,
     ) -> (
@@ -790,7 +789,7 @@ class _propert_shorthand:
         deleter: None = None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[True],
         check_metaclass: bool = True,
     ) -> (
@@ -859,7 +858,7 @@ class _propert_shorthand:
         setter: _classmethod_setter_cache[T, R, S]|None = None,
         deleter: _classmethod_deleter_cache[T]|None = None,
         *,
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[False] = False,
         check_metaclass: bool = True,
     ) -> cached_classproperty[T, R, S]: ...
@@ -871,7 +870,7 @@ class _propert_shorthand:
         setter: _classmethod_setter_cache_introspect[T, R, S, introspected_cached_classproperty[T, R, S]]|None = None,
         deleter: _classmethod_deleter_cache_introspect[T, introspected_cached_classproperty[T, R, S]]|None = None,
         *,
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[True],
         check_metaclass: bool = True,
     ) -> introspected_cached_classproperty[T, R, S]: ...
@@ -883,7 +882,7 @@ class _propert_shorthand:
         setter: _instancemethod_setter_cache[T, R, S]|None = None,
         deleter: _instancemethod_deleter_cache[T]|None = None,
         *,
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[False] = False,
         check_metaclass: bool = True,
     ) -> cached_classproperty[T, R, S]: ...
@@ -895,7 +894,7 @@ class _propert_shorthand:
         setter: _instancemethod_setter_cache_introspect[T, R, S, introspected_cached_classproperty[T, R, S]]|None = None,
         deleter: _instancemethod_deleter_cache_introspect[T, introspected_cached_classproperty[T, R, S]]|None = None,
         *,
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[True],
         check_metaclass: bool = True,
     ) -> introspected_cached_classproperty[T, R, S]: ...
@@ -907,7 +906,7 @@ class _propert_shorthand:
         setter: _staticmethod_setter_cache[R, S]|None = None,
         deleter: _staticmethod_deleter_cache|None = None,
         *,
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[False] = False,
         check_metaclass: bool = True,
     ) -> cached_staticproperty[R, S]: ...
@@ -919,7 +918,7 @@ class _propert_shorthand:
         setter: _staticmethod_setter_cache_introspect[R, S, introspected_cached_staticproperty[R, S]]|None = None,
         deleter: _staticmethod_deleter_cache_introspect[introspected_cached_staticproperty[R, S]]|None = None,
         *,
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[True],
         check_metaclass: bool = True,
     ) -> introspected_cached_staticproperty[R, S]: ...
@@ -931,7 +930,7 @@ class _propert_shorthand:
         setter: None = None,
         deleter: None = None,
         *,
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[False] = False,
         check_metaclass: bool = True,
     ) -> (
@@ -947,7 +946,7 @@ class _propert_shorthand:
         setter: None = None,
         deleter: None = None,
         *,
-        cache_default: R|_NoValueT = _NoValue,
+        cache_default: R= _NoValue,
         introspect: Literal[True],
         check_metaclass: bool = True,
     ) -> (
@@ -1014,7 +1013,7 @@ class _propert_shorthand:
         deleter: _classmethod_deleter_cache_introspect[T, introspected_cached_classproperty[T, R, S]]|None=None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT=_NoValue,
+        cache_default: R=_NoValue,
         check_metaclass: bool=True,
     ) -> introspected_cached_classproperty[T, R, S]: ...
 
@@ -1038,7 +1037,7 @@ class _propert_shorthand:
         deleter: _instancemethod_deleter_cache_introspect[T, introspected_cached_classproperty[T, R, S]]|None=None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT=_NoValue,
+        cache_default: R=_NoValue,
         check_metaclass: bool=True,
     ) -> introspected_cached_classproperty[T, R, S]: ...
 
@@ -1062,7 +1061,7 @@ class _propert_shorthand:
         deleter: _staticmethod_deleter_cache_introspect[introspected_staticproperty[R, S]]|None=None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT=_NoValue,
+        cache_default: R=_NoValue,
         check_metaclass: bool=True,
     ) -> introspected_cached_staticproperty[R, S]: ...
 
@@ -1090,7 +1089,7 @@ class _propert_shorthand:
         deleter: None = None,
         *,
         cache: Literal[True],
-        cache_default: R|_NoValueT=_NoValue,
+        cache_default: R=_NoValue,
         check_metaclass: bool=True,
     ) -> (
         Callable[[_classmethod_getter_cache_introspect[T, R, introspected_cached_classproperty[T, R, S]]], introspected_cached_classproperty[T, R, S]] |

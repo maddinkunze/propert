@@ -1,7 +1,7 @@
 from typing_extensions import Self, Type, Generic, Any, cast
 
 from .common import _propert_setters_name, _propert_deleters_name, _check_feature_enabled
-from .types import T, R, S, _NoValue, _CacheReset, _NoValueT, _AnyAction, _ArgCallable
+from .types import T, R, S, _NoValue, _CacheReset, _AnyAction, _ArgCallable
 
 class _base_property(Generic[T, R, S]):
     _cache: bool = False # cache feature
@@ -10,7 +10,7 @@ class _base_property(Generic[T, R, S]):
     _pass_self: bool = False # introspect feature
     _special_unwrap: type|None = None # automatic handling of special methods
 
-    def __init__(self, getter: _ArgCallable, setter: _ArgCallable|None = None, deleter: _ArgCallable|None = None, *, cache_default: R|_NoValueT=_NoValue, check_metaclass: bool=True):
+    def __init__(self, getter: _ArgCallable, setter: _ArgCallable|None = None, deleter: _ArgCallable|None = None, *, cache_default: R=_NoValue, check_metaclass: bool=True):
         self._ensure_metaclass = check_metaclass
         self._mcls_setter_enabled: bool|None = None
         self._mcls_deleter_enabled: bool|None = None
@@ -77,7 +77,7 @@ class _base_property(Generic[T, R, S]):
         if self._cache and (cache_key in self._cached_value_map):
             return self._cached_value_map[cache_key]
         
-        if self._cache and (cache_key not in self._cached_value_defaults_read) and (not isinstance(self._cached_value_default, _NoValueT)):
+        if self._cache and (cache_key not in self._cached_value_defaults_read) and (self._cached_value_default is not _NoValue):
             self._cached_value_defaults_read.add(cache_key)
             self._cached_value_map[cache_key] = self._cached_value_default
             return self._cached_value_default

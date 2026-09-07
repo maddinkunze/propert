@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing_extensions import Protocol, Type, TypeVar, TypeAliasType, ParamSpec, Callable, Concatenate, Any, TYPE_CHECKING
+from typing_extensions import Protocol, Type, TypeVar, TypeAliasType, ParamSpec, Callable, Concatenate, Any, Sentinel, TYPE_CHECKING
 
 T = TypeVar("T", covariant=True)
 R = TypeVar("R", covariant=True)
@@ -11,10 +11,9 @@ _ArgCallable = Callable[..., Any]
 Params = ParamSpec("Params")
 _AnyAction = TypeVar("_AnyAction")
 
-class _NoValueT:
-    pass
-_NoValue = _NoValueT()
-_CacheReset = _NoValueT()
+_NoValue: Any = Sentinel("_NoValue")
+_CacheReset: Any = Sentinel("_CacheReset")
+
 
 class _instancemethod_byargname_base(Protocol[S, Params, R]):
     def __call__(_, self: S, /, *args: Params.args, **kwargs: Params.kwargs) -> R: ... # pyright: ignore[reportSelfClsParameterName]

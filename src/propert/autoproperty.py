@@ -2,7 +2,7 @@ from typing_extensions import Generic, Self, Literal, Callable, Any, TYPE_CHECKI
 
 from .base import _base_property, _cached_property_mixin
 from .types import (
-    T, R, S, _NoValueT, _NoValue,
+    T, R, S, _NoValue,
 
     _instancemethod_getter_default, _instancemethod_setter_default, _instancemethod_deleter_default,
     _instancemethod_getter_cache, _instancemethod_setter_cache, _instancemethod_deleter_cache,
@@ -71,7 +71,7 @@ class cached_autoproperty(Generic[T, R, S], _base_property[T, R, S], _cached_pro
             setter: _classmethod_setter_cache[T, R, S]|None=None,
             deleter: _classmethod_deleter_cache[T]|None=None,
             *,
-            cache_default: R|_NoValueT=_NoValue,
+            cache_default: R=_NoValue,
             check_metaclass: bool=True,
         ) -> None: ...
 
@@ -167,7 +167,7 @@ class introspected_cached_autoproperty(Generic[T, R, S], _base_property[T, R, S]
             setter: _classmethod_setter_cache_introspect[T, R, S, Self],
             deleter: _classmethod_deleter_cache_introspect[T, Self],
             *,
-            cache_default: R|_NoValueT=_NoValue,
+            cache_default: R=_NoValue,
             check_metaclass: bool=True,
         ) -> None: ...
 
