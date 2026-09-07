@@ -1,4 +1,4 @@
-from typing_extensions import Generic, Self, Literal, Callable, Any, TYPE_CHECKING, overload
+from typing_extensions import Generic, Self, TYPE_CHECKING
 
 from .base import _base_property, _cached_property_mixin
 from .types import (
@@ -10,57 +10,24 @@ from .types import (
     _classmethod_getter_cache_introspect, _classmethod_setter_cache_introspect, _classmethod_deleter_cache_introspect,
 )
 
-class _classproperty(Generic[T, R, S], _base_property[T, R, S], pass_class=True, special_unwrap=classmethod):
+class default_classproperty(Generic[T, R, S], _base_property[T, R, S], pass_class=True, special_unwrap=classmethod):
     if TYPE_CHECKING:
-        @overload
         def __init__(self,
             getter: _classmethod_getter_default[T, R],
             setter: _classmethod_setter_default[T, S]|None=None,
             deleter: _classmethod_deleter_default[T]|None=None,
             *,
-            cache_default: R|_NoValueT=_NoValue,
             check_metaclass: bool=True,
         ) -> None: ...
 
-        @overload
-        def __init__(self,
-            getter: _instancemethod_getter_default[T, R],
-            setter: _instancemethod_setter_default[T, S]|None=None,
-            deleter: _instancemethod_deleter_default[T]|None=None,
-            *,
-            cache_default: R|_NoValueT=_NoValue,
-            check_metaclass: bool=True,
-        ) -> None: ...
+        def getter(self, func: _classmethod_getter_default[T, R]) -> Self: ...
 
-        def __init__(self, *args: Any, **kwargs: Any) -> None: ...
+        def setter(self, func: _classmethod_setter_default[T, S]) -> Self: ...
 
-        @overload
-        def getter(self, getter: _classmethod_getter_default[T, R]) -> Self: ...
-
-        @overload
-        def getter(self, getter: _instancemethod_getter_default[T, R]) -> Self: ...
-
-        def getter(self, *args: Any, **kwargs: Any) -> Self: ...
-
-        @overload
-        def setter(self, setter: _classmethod_setter_default[T, S]) -> Self: ...
-
-        @overload
-        def setter(self, setter: _instancemethod_setter_default[T, S]) -> Self: ...
-
-        def setter(self, *args: Any, **kwargs: Any) -> Self: ...
-
-        @overload
-        def deleter(self, deleter: _classmethod_deleter_default[T]) -> Self: ...
-
-        @overload
-        def deleter(self, deleter: _instancemethod_deleter_default[T]) -> Self: ...
-
-        def deleter(self, *args: Any, **kwargs: Any) -> Self: ...
+        def deleter(self, func: _classmethod_deleter_default[T]) -> Self: ...
 
 class cached_classproperty(Generic[T, R, S], _base_property[T, R, S], _cached_property_mixin[R], pass_class=True, cache=True, special_unwrap=classmethod):
     if TYPE_CHECKING:
-        @overload
         def __init__(self,
             getter: _classmethod_getter_cache[T, R],
             setter: _classmethod_setter_cache[T, R, S]|None=None,
@@ -70,93 +37,30 @@ class cached_classproperty(Generic[T, R, S], _base_property[T, R, S], _cached_pr
             check_metaclass: bool=True,
         ) -> None: ...
 
-        @overload
-        def __init__(self,
-            getter: _instancemethod_getter_cache[T, R],
-            setter: _instancemethod_setter_cache[T, R, S]|None=None,
-            deleter: _instancemethod_deleter_cache[T]|None=None,
-            *,
-            cache_default: R|_NoValueT=_NoValue,
-            check_metaclass: bool=True,
-        ) -> None: ...
+        def getter(self, func: _classmethod_getter_cache[T, R]) -> Self: ...
 
-        def __init__(self, *args: Any, **kwargs: Any) -> None: ...
+        def setter(self, func: _classmethod_setter_cache[T, R, S]) -> Self: ...
 
-        @overload
-        def getter(self, getter: _classmethod_getter_cache[T, R]) -> Self: ...
-
-        @overload
-        def getter(self, getter: _instancemethod_getter_cache[T, R]) -> Self: ...
-
-        def getter(self, *args: Any, **kwargs: Any) -> Self: ...
-
-        @overload
-        def setter(self, setter: _classmethod_setter_cache[T, R, S]) -> Self: ...
-
-        @overload
-        def setter(self, setter: _instancemethod_setter_cache[T, R, S]) -> Self: ...
-
-        def setter(self, *args: Any, **kwargs: Any) -> Self: ...
-
-        @overload
-        def deleter(self, deleter: _classmethod_deleter_cache[T]) -> Self: ...
-
-        @overload
-        def deleter(self, deleter: _instancemethod_deleter_cache[T]) -> Self: ...
-
-        def deleter(self, *args: Any, **kwargs: Any) -> Self: ...
+        def deleter(self, func: _classmethod_deleter_cache[T]) -> Self: ...
 
 class introspected_classproperty(Generic[T, R, S], _base_property[T, R, S], pass_class=True, pass_self=True, special_unwrap=classmethod):
     if TYPE_CHECKING:
-        @overload
         def __init__(self,
             getter: _classmethod_getter_introspect[T, R, Self],
             setter: _classmethod_setter_introspect[T, S, Self],
             deleter: _classmethod_deleter_introspect[T, Self],
             *,
-            cache_default: R|_NoValueT=_NoValue,
             check_metaclass: bool=True,
         ) -> None: ...
 
-        @overload
-        def __init__(self,
-            getter: _instancemethod_getter_introspect[T, R, Self],
-            setter: _instancemethod_setter_introspect[T, S, Self],
-            deleter: _instancemethod_deleter_introspect[T, Self],
-            *,
-            cache_default: R|_NoValueT=_NoValue,
-            check_metaclass: bool=True,
-        ) -> None: ...
+        def getter(self, func: _classmethod_getter_introspect[T, R, Self]) -> Self: ...
 
-        def __init__(self, *args: Any, **kwargs: Any) -> None: ...
+        def setter(self, func: _classmethod_setter_introspect[T, S, Self]) -> Self: ...
 
-        @overload
-        def getter(self, getter: _classmethod_getter_introspect[T, R, Self]) -> Self: ...
-
-        @overload
-        def getter(self, getter: _instancemethod_getter_introspect[T, R, Self]) -> Self: ...
-
-        def getter(self, *args: Any, **kwargs: Any) -> Self: ...
-
-        @overload
-        def setter(self, setter: _classmethod_setter_introspect[T, S, Self]) -> Self: ...
-
-        @overload
-        def setter(self, setter: _instancemethod_setter_introspect[T, S, Self]) -> Self: ...
-
-        def setter(self, *args: Any, **kwargs: Any) -> Self: ...
-
-        @overload
-        def deleter(self, deleter: _classmethod_deleter_introspect[T, Self]) -> Self: ...
-
-        @overload
-        def deleter(self, deleter: _instancemethod_deleter_introspect[T, Self]) -> Self: ...
-
-        def deleter(self, *args: Any, **kwargs: Any) -> Self: ...
+        def deleter(self, func: _classmethod_deleter_introspect[T, Self]) -> Self: ...
 
 class introspected_cached_classproperty(Generic[T, R, S], _base_property[T, R, S], _cached_property_mixin[R], pass_class=True, pass_self=True, cache=True, special_unwrap=classmethod):
     if TYPE_CHECKING:
-        @overload
         def __init__(self,
             getter: _classmethod_getter_cache_introspect[T, R, Self],
             setter: _classmethod_setter_cache_introspect[T, R, S, Self],
@@ -166,227 +70,8 @@ class introspected_cached_classproperty(Generic[T, R, S], _base_property[T, R, S
             check_metaclass: bool=True,
         ) -> None: ...
 
-        @overload
-        def __init__(self,
-            getter: _instancemethod_getter_cache_introspect[T, R, Self],
-            setter: _instancemethod_setter_cache_introspect[T, R, S, Self],
-            deleter: _instancemethod_deleter_cache_introspect[T, Self],
-            *,
-            cache_default: R|_NoValueT=_NoValue,
-            check_metaclass: bool=True,
-        ) -> None: ...
+        def getter(self, func: _classmethod_getter_cache_introspect[T, R, Self]) -> Self: ...
 
-        def __init__(self, *args: Any, **kwargs: Any) -> None: ...
+        def setter(self, func: _classmethod_setter_cache_introspect[T, R, S, Self]) -> Self: ...
 
-        @overload
-        def getter(self, getter: _classmethod_getter_cache_introspect[T, R, Self]) -> Self: ...
-
-        @overload
-        def getter(self, getter: _instancemethod_getter_cache_introspect[T, R, Self]) -> Self: ...
-
-        def getter(self, *args: Any, **kwargs: Any) -> Self: ...
-
-        @overload
-        def setter(self, setter: _classmethod_setter_cache_introspect[T, R, S, Self]) -> Self: ...
-
-        @overload
-        def setter(self, setter: _instancemethod_setter_cache_introspect[T, R, S, Self]) -> Self: ...
-
-        def setter(self, *args: Any, **kwargs: Any) -> Self: ...
-
-        @overload
-        def deleter(self, deleter: _classmethod_deleter_cache_introspect[T, Self]) -> Self: ...
-
-        @overload
-        def deleter(self, deleter: _instancemethod_deleter_cache_introspect[T, Self]) -> Self: ...
-
-        def deleter(self, *args: Any, **kwargs: Any) -> Self: ...
-
-# Classmethod definitions
-@overload
-def classproperty(
-    getter: _classmethod_getter_default[T, R],
-    setter: _classmethod_setter_default[T, S]|None = None,
-    deleter: _classmethod_deleter_default[T]|None = None,
-    *,
-    cache: Literal[False] = False,
-    cache_default: _NoValueT = _NoValue,
-    introspect: Literal[False] = False,
-    check_metaclass: bool = True,
-) -> _classproperty[T, R, S]:
-    """Create a classproperty"""
-
-@overload
-def classproperty(
-    getter: _classmethod_getter_cache[T, R],
-    setter: _classmethod_setter_cache[T, R, S]|None = None,
-    deleter: _classmethod_deleter_cache[T]|None = None,
-    *,
-    cache: Literal[True],
-    cache_default: R|_NoValueT = _NoValue,
-    introspect: Literal[False] = False,
-    check_metaclass: bool = True,
-) -> cached_classproperty[T, R, S]:
-    """Create a cached classproperty"""
-
-@overload
-def classproperty(
-    getter: _classmethod_getter_introspect[T, R, introspected_classproperty[T, R, S]],
-    setter: _classmethod_setter_introspect[T, S, introspected_classproperty[T, R, S]]|None=None,
-    deleter: _classmethod_deleter_introspect[T, introspected_classproperty[T, R, S]]|None=None,
-    *,
-    cache: Literal[False]=False,
-    cache_default: _NoValueT=_NoValue,
-    introspect: Literal[True],
-    check_metaclass: bool=True,
-) -> introspected_classproperty[T, R, S]:
-    """Create an introspected classproperty"""
-
-@overload
-def classproperty(
-    getter: _classmethod_getter_cache_introspect[T, R, introspected_cached_classproperty[T, R, S]],
-    setter: _classmethod_setter_cache_introspect[T, R, S, introspected_cached_classproperty[T, R, S]]|None=None,
-    deleter: _classmethod_deleter_cache_introspect[T, introspected_cached_classproperty[T, R, S]]|None=None,
-    *,
-    cache: Literal[True],
-    cache_default: R|_NoValueT=_NoValue,
-    introspect: Literal[True],
-    check_metaclass: bool=True,
-) -> introspected_cached_classproperty[T, R, S]:
-    """Create an introspected cached classproperty"""
-
-# Instance method definitions
-@overload
-def classproperty(
-    getter: _instancemethod_getter_default[T, R],
-    setter: _instancemethod_setter_default[T, S]|None = None,
-    deleter: _instancemethod_deleter_default[T]|None = None,
-    *,
-    cache: Literal[False] = False,
-    cache_default: _NoValueT = _NoValue,
-    introspect: Literal[False] = False,
-    check_metaclass: bool = True,
-) -> _classproperty[T, R, S]:
-    """Create a classproperty"""
-
-@overload
-def classproperty(
-    getter: _instancemethod_getter_cache[T, R],
-    setter: _instancemethod_setter_cache[T, R, S]|None = None,
-    deleter: _instancemethod_deleter_cache[T]|None = None,
-    *,
-    cache: Literal[True],
-    cache_default: R|_NoValueT = _NoValue,
-    introspect: Literal[False] = False,
-    check_metaclass: bool = True,
-) -> cached_classproperty[T, R, S]:
-    """Create a cached classproperty"""
-
-@overload
-def classproperty(
-    getter: _instancemethod_getter_introspect[T, R, introspected_classproperty[T, R, S]],
-    setter: _instancemethod_setter_introspect[T, S, introspected_classproperty[T, R, S]]|None=None,
-    deleter: _instancemethod_deleter_introspect[T, introspected_classproperty[T, R, S]]|None=None,
-    *,
-    cache: Literal[False]=False,
-    cache_default: _NoValueT=_NoValue,
-    introspect: Literal[True],
-    check_metaclass: bool=True,
-) -> introspected_classproperty[T, R, S]:
-    """Create an introspected classproperty"""
-
-@overload
-def classproperty(
-    getter: _instancemethod_getter_cache_introspect[T, R, introspected_cached_classproperty[T, R, S]],
-    setter: _instancemethod_setter_cache_introspect[T, R, S, introspected_cached_classproperty[T, R, S]]|None=None,
-    deleter: _instancemethod_deleter_cache_introspect[T, introspected_cached_classproperty[T, R, S]]|None=None,
-    *,
-    cache: Literal[True],
-    cache_default: R|_NoValueT=_NoValue,
-    introspect: Literal[True],
-    check_metaclass: bool=True,
-) -> introspected_cached_classproperty[T, R, S]:
-    """Create an introspected cached classproperty"""
-
-# Deferred definitions
-@overload
-def classproperty(
-    getter: None=None,
-    setter: None=None,
-    deleter: None=None,
-    *,
-    cache: Literal[False]=False,
-    cache_default: _NoValueT=_NoValue,
-    introspect: Literal[False]=False,
-    check_metaclass: bool=True,
-) -> Callable[[_classmethod_getter_default[T, R]|_instancemethod_getter_default[T, R]], _classproperty[T, R, S]]: # pyright: ignore[reportInvalidTypeVarUse]
-    """Return a decorator to create a classproperty"""
-
-@overload
-def classproperty(
-    getter: None=None,
-    setter: None=None,
-    deleter: None=None,
-    *,
-    cache: Literal[True],
-    cache_default: R|_NoValueT=_NoValue,
-    introspect: Literal[False]=False,
-    check_metaclass: bool=True,
-) -> Callable[[_classmethod_getter_cache[T, R]|_instancemethod_getter_cache[T, R]], cached_classproperty[T, R, S]]: # pyright: ignore[reportInvalidTypeVarUse]
-    """Return a decorator to create a cached classproperty"""
-
-@overload
-def classproperty(
-    getter: None=None,
-    setter: None=None,
-    deleter: None=None,
-    *,
-    cache: Literal[False]=False,
-    cache_default: _NoValueT=_NoValue,
-    introspect: Literal[True],
-    check_metaclass: bool=True,
-) -> Callable[[_classmethod_getter_introspect[T, R, introspected_classproperty[T, R, S]]|_instancemethod_getter_introspect[T, R, introspected_classproperty[T, R, S]]], introspected_classproperty[T, R, S]]:
-    """Return a decorator to create an introspected classproperty"""
-
-@overload
-def classproperty(
-    getter: None=None,
-    setter: None=None,
-    deleter: None=None,
-    *,
-    cache: Literal[True],
-    cache_default: R|_NoValueT=_NoValue,
-    introspect: Literal[True],
-    check_metaclass: bool=True,
-) -> Callable[[_classmethod_getter_cache_introspect[T, R, introspected_cached_classproperty[T, R, S]]|_instancemethod_getter_cache_introspect[T, R, introspected_cached_classproperty[T, R, S]]], introspected_cached_classproperty[T, R, S]]:
-    """Return a decorator to create an introspected cached classproperty"""
-
-
-# Actual implementation
-def classproperty(
-    getter: Any=None,
-    setter: Any=None,
-    deleter: Any=None,
-    *,
-    cache: bool=False,
-    cache_default: Any=_NoValue,
-    introspect: bool=False,
-    check_metaclass: bool=True,
-) -> Any:
-    _cls: type|None = None
-    
-    if cache and introspect:
-        _cls = introspected_cached_classproperty
-    elif cache:
-        _cls = cached_classproperty
-    elif introspect:
-        _cls = introspected_classproperty
-    else:
-        _cls = _classproperty
-
-    if getter:
-        return _cls(getter, setter, deleter, cache_default=cache_default, check_metaclass=check_metaclass)
-
-    def _decorator(getter_dec: Any) -> Any:
-        return _cls(getter_dec, setter, deleter, cache_default=cache_default, check_metaclass=check_metaclass)
-    return _decorator
+        def deleter(self, func: _classmethod_deleter_cache_introspect[T, Self]) -> Self: ...
