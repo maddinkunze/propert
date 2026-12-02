@@ -2,11 +2,18 @@
 name = "propert"
 version = "0.1.6"
 description = "@propert - Static and class-level properties in python"
-readme = "README.md"
+dynamic = ["readme"]
 requires-python = ">=3.8"
 dependencies = [
     "typing-extensions",
 ]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata.hooks.custom]
+path = "build/hatchling_hook.py"
 
 [project.urls]
 Homepage = "https://github.com/maddinkunze/propert"
@@ -17,6 +24,7 @@ Source = "https://github.com/maddinkunze/propert"
 dev = [
     "mypy>=1.10",
     "pytest",
+    "hatchling",
 ]
 
 [tool.mypy]
